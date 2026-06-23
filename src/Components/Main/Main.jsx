@@ -121,7 +121,7 @@ const Main = () => {
 
       // Set heartbeat interval
       const index = settingsState.stationSettings.findIndex(x => x.key === 'HeartbeatInterval')
-      settingsState.stationSettings[index].value = message.interval
+      settingsState.stationSettings[index].value = String(message.interval)
       heartbeatInterval = setInterval(() => {
         const result = sendCommand('Heartbeat', {})
         centralSystemSend(result.ocppCommand, result.lastCommand)
@@ -254,7 +254,14 @@ const Main = () => {
         ws.send(unlockResponse)
         break;
       case 'GetConfiguration':
-        const returnConfiguration = { configurationKey: settingsState.stationSettings, unknownKey: [] }
+        const returnConfiguration = {
+          configurationKey: settingsState.stationSettings.map(({ key, readonly, value }) => ({
+            key,
+            readonly,
+            ...(value !== undefined && { value: String(value) }),
+          })),
+          unknownKey: [],
+        }
         const configResponse = JSON.stringify([ 3, id, returnConfiguration])
         updateLog({ time: getTime(), type: logTypes.send, command: 'GetConfiguration Response', message: configResponse })
         ws.send(configResponse)
