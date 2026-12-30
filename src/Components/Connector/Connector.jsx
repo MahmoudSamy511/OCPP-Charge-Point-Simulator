@@ -7,7 +7,7 @@ import { mainStatus } from '../../Config/charge-point-settings';
 import { styled } from '@mui/material/styles';
 import AddIcon from '@mui/icons-material/Add';
 
-const animate = '../arrows.gif'
+const animate = './arrows.gif'
 
 const StyledTextField = styled(TextField)({
   '& .MuiOutlinedInput-root': {

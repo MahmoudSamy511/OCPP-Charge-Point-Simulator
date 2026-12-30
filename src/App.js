@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Main from './Components/Main/Main';
 import MenuBar from './Components/MenuBar/MenuBar';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import Settings from './Components/Settings/Settings';
 import SettingsContext from './Context/SettingsContext';
 import defaultSettings from './Config/default-settings';
@@ -13,13 +13,13 @@ function App() {
 
   return (
       <SettingsContext.Provider value={{ settingsState, setSettingsState }}>
-        <BrowserRouter>
+        <HashRouter>
           <MenuBar />
           <Routes>
             <Route exact path='/' element={<Main />}/>
             <Route exact path='/settings' element={<Settings />}/>
           </Routes>
-        </BrowserRouter>
+        </HashRouter>
       </SettingsContext.Provider>
   );
 }

@@ -47,7 +47,7 @@ const Main = () => {
 
   const logsEndRef = useRef(null)
   const scrollToBottom = () => logsEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  useEffect(() => scrollToBottom(), [logs])
+  useEffect(() => { scrollToBottom() }, [logs])
 
   const showHelpText = (event, type) => {
     const getData = (settingsState.stationSettings.filter(x => x.key === type))[0]
